@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Africell Sierra Leone | Instant Loan Portal</title>
+  <style>
+    :root {
+      --primary: #a01775;
+      --primary-dark: #251f47;
+      --primary-light: #fdf2fa;
+      --primary-border: #f2c6e5;
+      --accent: #e6007e;
+      --bg: #faf7fc;
+      --card: #fcfcfc;
+      --text: #251f47;
+      --muted: #5b5475;
+      --border: #ead9ec;
+      --error: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 470px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(37, 31, 71, 0.16);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--accent) 100%);
+      color: #fcfcfc;
+      padding: 20px 22px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      background: #fcfcfc;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .header p {
+      font-size: 0.82rem;
+      opacity: 0.96;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      background: #f5d8ec;
+      height: 6px;
+    }
+
+    .progress-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 20%;
+      transition: width 0.25s ease;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .step-sub {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .tuner-card {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .tuner-label {
+      font-size: 0.75rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 700;
+    }
+
+    .tuner-amount {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .term-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .term-pill {
+      padding: 9px 6px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #fcfcfc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .term-pill.active {
+      background: var(--primary);
+      color: #fcfcfc;
+      border-color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: #fcfcfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .metric-name {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-box.highlight .metric-val {
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-split {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      outline: none;
+      background: #fcfcfc;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-align: center;
+      letter-spacing: 8px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fcfcfc;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      touch-action: manipulation;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    .waiting-box {
+      text-align: center;
+      padding: 20px 8px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #f5d8ec;
+      border-top-color: var(--primary);
+      border-right-color: var(--primary-dark);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .dev-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #dcfce7;
+      color: #15803d;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="brand-row">
+        <h1>Africell Sierra Leone</h1>
+        <span class="badge">Loans SLE (+232)</span>
+      </div>
+      <p>Africell Loan Calculator & One-Time OTP Verification</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="body">
+      <!-- Step 1: Loan Calculator -->
+      <div id="step-1" class="step active">
+        <div class="step-title">1. Calculate Your Loan</div>
+        <div class="step-sub">Choose your loan amount in SLE (SLE 50 - SLE 25,000) and repayment period.</div>
+
+        <div class="tuner-card">
+          <div class="tuner-label">Selected Loan Amount (SLE)</div>
+          <div class="tuner-amount" id="tuner-display">SLE 50</div>
+          <input type="range" id="loan-tuner" min="50" max="25000" step="50" value="50" />
+          <div class="range-bounds">
+            <span>SLE 50</span>
+            <span>SLE 25,000</span>
+          </div>
+        </div>
+
+        <label>Repayment Period</label>
+        <div class="term-pills" id="term-pills">
+          <button type="button" class="term-pill" data-months="3">3 Months</button>
+          <button type="button" class="term-pill active" data-months="6">6 Months</button>
+          <button type="button" class="term-pill" data-months="12">12 Months</button>
+          <button type="button" class="term-pill" data-months="24">24 Months</button>
+          <button type="button" class="term-pill" data-months="36">36 Months</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box highlight">
+            <div class="metric-name">Monthly Installment</div>
+            <div class="metric-val" id="calc-monthly">SLE 8.70</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Interest Rate</div>
+            <div class="metric-val" id="calc-rate">15.0% p.a.</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Total Interest</div>
+            <div class="metric-val" id="calc-interest">SLE 2.20</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-name">Total Repayment</div>
+            <div class="metric-val" id="calc-total">SLE 52.20</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="btn-step1-next">Continue</button>
+      </div>
+
+      <!-- Step 2: Phone Number & PIN -->
+      <div id="step-2" class="step">
+        <div class="step-title">2. Enter Number & PIN</div>
+        <div class="step-sub">Enter your Africell Sierra Leone number and PIN, then submit to wait for admin approval.</div>
+
+        <div class="form-group">
+          <div class="row-split">
+            <div>
+              <label for="county-code">Code</label>
+              <input type="text" id="county-code" value="+232" placeholder="+232" />
+            </div>
+            <div>
+              <label for="phone-number">Phone Number</label>
+              <input type="tel" id="phone-number" placeholder="e.g. 77123456" />
+            </div>
+          </div>
+          <div id="code-error" class="error-msg">Enter a valid country code (e.g. +232).</div>
+          <div id="phone-error" class="error-msg">Enter a valid Sierra Leone phone number.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="pin-input">PIN</label>
+          <input type="password" id="pin-input" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" />
+          <div id="pin-error" class="error-msg">Please enter a valid 4-digit PIN.</div>
+        </div>
+
+        <div id="submit-error" class="error-msg" style="margin-bottom: 10px;"></div>
+        <button type="button" class="btn" id="pin-submit-btn">Submit to Admin</button>
+        <button type="button" class="btn btn-secondary" id="btn-step2-back">Back</button>
+      </div>
+
+      <!-- Step 3: Waiting for Admin Approval -->
+      <div id="step-3" class="step">
+        <div class="waiting-box">
+          <div class="spinner"></div>
+          <div class="step-title" id="waiting-title">Waiting for Admin Approval</div>
+          <p class="step-sub" id="waiting-desc" style="margin-top: 8px;">
+            Application <strong id="waiting-ref">AFR-...</strong> is waiting for admin approval.<br />
+            Please wait while the admin reviews your request.
+          </p>
+          <div id="dev-helper-box" class="dev-box"></div>
+        </div>
+      </div>
+
+      <!-- Step 4: One-Time 6-Digit OTP -->
+      <div id="step-4" class="step">
+        <div class="step-title">4. One-Time 6-Digit OTP</div>
+        <div class="step-sub" id="otp-prompt-text">
+          Enter your <strong>one-time 6-digit OTP</strong> code, then submit and wait for admin to approve or reject.
+        </div>
+
+        <div class="form-group">
+          <label for="otp-input">One-Time 6-Digit OTP</label>
+          <input type="text" id="otp-input" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          <div id="otp-error" class="error-msg">Please enter a valid 6-digit one-time OTP code.</div>
+        </div>
+
+        <button type="button" class="btn" id="otp-verify-btn">Submit One-Time OTP</button>
+      </div>
+
+      <!-- Step 5: Final Decision -->
+      <div id="step-5" class="step">
+        <div class="waiting-box">
+          <div class="success-icon" id="final-icon">OK</div>
+          <div class="step-title" id="final-title">Application Approved</div>
+          <p class="step-sub" id="final-message" style="margin-top: 8px;">
+            Your Africell Sierra Leone loan application is complete.
+          </p>
+          <button type="button" class="btn" id="btn-reset">Apply Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+            </html>
+            
